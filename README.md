@@ -127,3 +127,18 @@ This project demonstrates how Linear Regression can be applied to agricultural d
 ---
 
 **Developed as an academic project in Regression and Correlation Analysis (RCA).**
+---
+
+## GitHub Submission
+
+Submitted to: [@complexiota](https://github.com/complexiota)
+
+## Author
+
+**Student Name:** Pradip Rajput
+
+**Roll Number:** AD3301
+
+**Course:** Artificial Intelligence and Data Science
+
+**Activity:** Activity 1 – Regression Algorithms

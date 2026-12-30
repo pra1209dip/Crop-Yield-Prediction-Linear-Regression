@@ -1,144 +1,38 @@
-# Crop Yield Prediction Using Linear Regression
+# Crop Yield Prediction — Streamlit App
 
-## Project Overview
+Interactive web application for predicting crop yield using Multiple Linear Regression.
 
-Crop Yield Prediction is a Machine Learning project that uses Linear Regression to estimate agricultural crop yield based on factors such as rainfall, temperature, pesticide usage, year, country, and crop type.
+## Features
+- Predict crop yield using year, rainfall, pesticide usage, temperature, country/area and crop.
+- Dataset overview and exploratory visualizations.
+- Test-set model metrics: R², MAE and RMSE.
+- Scikit-learn preprocessing pipeline with imputation and one-hot encoding.
 
-The project analyzes historical agricultural data and builds regression models to understand the relationship between these factors and crop production.
-
-## Objectives
-
-- Analyze agricultural data using Python.
-- Understand the relationship between environmental factors and crop yield.
-- Apply Simple Linear Regression and Multiple Linear Regression.
-- Evaluate model performance using regression metrics.
-- Predict crop yield using new input values.
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
-
-## Dataset Information
-
-The project uses a real agricultural dataset containing information about crop production and environmental conditions.
-
-**Dataset features:**
-
-| Feature | Description |
-|---|---|
-| `area` | Country or geographical area |
-| `year` | Year of observation |
-| `average_rain_fall_mm_per_year` | Average annual rainfall |
-| `pesticides_tonnes` | Pesticides used in tonnes |
-| `avg_temp` | Average temperature |
-| `item` | Crop type |
-| `value_hg_ha` | Crop yield in hectograms per hectare (target variable) |
-
-## Project Workflow
-
-1. Import the required Python libraries.
-2. Load and understand the dataset.
-3. Perform data cleaning and preprocessing.
-4. Conduct Exploratory Data Analysis (EDA).
-5. Visualize relationships using graphs and a correlation heatmap.
-6. Implement Simple Linear Regression.
-7. Implement Multiple Linear Regression.
-8. Evaluate models using MAE, MSE, RMSE, and R² score.
-9. Perform residual analysis.
-10. Apply the Normal Equation method.
-11. Predict crop yield using new input values.
-
-## Model Evaluation
-
-The models are evaluated using the following metrics:
-
-- **MAE (Mean Absolute Error):** Measures the average absolute prediction error.
-- **MSE (Mean Squared Error):** Measures the average squared prediction error.
-- **RMSE (Root Mean Squared Error):** Measures prediction error in the target variable's unit.
-- **R² Score:** Measures how well the model explains variations in crop yield.
-
-### Results
-
-The following are the recorded results from the project:
-
-| Model | R² Score |
-|---|---:|
-| Simple Linear Regression | 0.0119 |
-| Multiple Linear Regression | 0.6231 |
-
-*Note: Verify that the models use the same train-test split and preprocessing before treating these scores as a direct comparison.*
-
-## How to Run the Project
-
-### 1. Clone the Repository
+## Run locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Crop-Yield-Prediction-Linear-Regression.git
+python -m venv .venv
 ```
 
-### 2. Open the Project Folder
-
-```bash
-cd Crop-Yield-Prediction-Linear-Regression
-```
-
-### 3. Install Required Libraries
+Activate the environment, then install dependencies:
 
 ```bash
 pip install -r requirements.txt
+streamlit run app.py
 ```
 
-### 4. Run Jupyter Notebook
+The app expects `Crop_Yield_Data.csv` in the same folder as `app.py`.
 
-```bash
-jupyter notebook
-```
+## Deploy on Streamlit Community Cloud
+1. Push `app.py`, `requirements.txt`, and `Crop_Yield_Data.csv` to a GitHub repository.
+2. Open https://share.streamlit.io/ and sign in with GitHub.
+3. Choose **Create app** and select the repository, branch, and `app.py` as the main file.
+4. Deploy. Streamlit will install packages from `requirements.txt`.
 
-Open `Crop_Yield_Regression.ipynb` and run the notebook cells.
+## Dataset and model notes
+The uploaded dataset was supplied with an `.xls` filename, but its contents are comma-separated text. It has been saved here with the correct `.csv` extension.
 
-## Project Structure
+The dataset contains 25,932 records and these columns:
+`area`, `year`, `average_rain_fall_mm_per_year`, `pesticides_tonnes`, `avg_temp`, `item`, `value_hg_ha`.
 
-```text
-Crop-Yield-Prediction-Linear-Regression/
-│
-├── Crop_Yield_Regression.ipynb
-├── Crop_Yield_Data.csv
-├── README.md
-└── requirements.txt
-```
-
-## Future Improvements
-
-- Experiment with additional machine learning algorithms.
-- Improve prediction accuracy through feature engineering.
-- Include more agricultural and environmental factors.
-- Develop a simple web application for crop yield prediction.
-
-## Conclusion
-
-This project demonstrates how Linear Regression can be applied to agricultural data to estimate crop yield. It provides practical experience in data preprocessing, data visualization, regression modelling, model evaluation, and prediction using Python.
-
----
-
-**Developed as an academic project in Regression and Correlation Analysis (RCA).**
----
-
-## GitHub Submission
-
-Submitted to: [@complexiota](https://github.com/complexiota)
-
-## Author
-
-**Student Name:** Pradip Rajput
-
-**Roll Number:** AD3301
-
-**Course:** Artificial Intelligence and Data Science
-
-**Activity:** Activity 1 – Regression Algorithms
+The app evaluates on a held-out 20% split using `random_state=42`, then trains a production model on the full dataset for user predictions. Predictions are estimates, not guaranteed agricultural outcomes.
